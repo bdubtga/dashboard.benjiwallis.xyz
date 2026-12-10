@@ -1,8 +1,8 @@
 {
   "manifest_version": 2,
   "name": "Callsheet",
-  "description": "Time tracking (shift calendar) and an envelope budget with an Akahu bank feed, as two spaces in Thunderbird.",
-  "version": "2.0.3",
+  "description": "Time and Budget buttons in Thunderbird's Spaces toolbar that open your Callsheet web app.",
+  "version": "2.1.0",
   "author": "Benji Wallis",
   "browser_specific_settings": {
     "gecko": {
@@ -18,8 +18,6 @@
   },
   "background": {
     "scripts": [
-      "lib/db.js",
-      "lib/akahu.js",
       "background.js"
     ]
   },
@@ -28,8 +26,7 @@
     "open_in_tab": true
   },
   "permissions": [
-    "alarms",
-    "downloads",
-    "https://api.akahu.io/*"
+    "storage",
+    "downloads"
   ]
 }

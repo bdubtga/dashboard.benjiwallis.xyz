@@ -2,7 +2,8 @@
 const DAY = 864e5, MIN = 6e4;
 const S = { clients: [], projects: [], entries: [], timer: null };
 const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
-let view = ls('time:view') || 'week', cursor = new Date(), hidden = new Set(JSON.parse(ls('time:hidden') || '[]'));
+const narrow = matchMedia('(max-width: 760px)').matches;
+let view = narrow ? (sessionStorage.getItem('time:view') || 'day') : (ls('time:view') || 'week'), cursor = new Date(), hidden = new Set(JSON.parse(ls('time:hidden') || '[]'));
 let listF = { client: '', period: 'month', unbilled: false }, showArchived = false, scrollTop = null, stale = false;
 
 /* ---------- data ---------- */

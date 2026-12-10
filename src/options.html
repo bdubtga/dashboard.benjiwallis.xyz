@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<title>Callsheet</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 13px/1.45 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; max-width: 640px; margin: 24px auto; padding: 0 20px; }
+  h1 { font-size: 20px; font-weight: 600; }
+  section { border: 1px solid #8884; border-radius: 6px; padding: 12px 14px; margin-bottom: 14px; display: grid; gap: 8px; }
+  h2 { font-size: 14px; margin: 0; }
+  p { margin: 0; opacity: .8; }
+  input { font: inherit; padding: 4px 7px; border: 1px solid #8886; border-radius: 4px; }
+  button { font: inherit; padding: 4px 12px; border-radius: 4px; }
+  .row { display: flex; gap: 6px; align-items: center; }
+  .row input { flex: 1; }
+</style>
+</head>
+<body>
+<h1>Callsheet</h1>
+<section>
+  <h2>Server</h2>
+  <p>The Time and Budget buttons open your Callsheet web app from this address. The same address works in any browser, including on your phone.</p>
+  <form class="row" id="f"><input id="server" type="url" required placeholder="https://budget.benjiwallis.xyz"><button type="submit">Save</button></form>
+  <p id="note"></p>
+</section>
+<section>
+  <h2>Data from the old Callsheet</h2>
+  <p>Before version 2.1, Callsheet kept everything in this Thunderbird profile. Download it here, then load it on the web app's Settings page with Restore backup.</p>
+  <div class="row"><button type="button" id="export">Download old data</button><span id="exportNote"></span></div>
+</section>
+<p id="version"></p>
+<script src="lib/db.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

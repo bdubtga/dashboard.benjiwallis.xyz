@@ -1,7 +1,7 @@
 {
 const S = { groups: [], cats: [], txns: [], accounts: [], rules: [], budget: {}, settings: {} };
 const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
-let pendingFocus = null, view = 'budget', acct = 'onbudget', catFilter = null, last = mkey(new Date()), shown = +(ls('budget:months') || 3), q = '', uncatOnly = false, limit = 300, stale = false;
+let pendingFocus = null, view = 'budget', acct = 'onbudget', catFilter = null, last = mkey(new Date()), shown = matchMedia('(max-width: 760px)').matches ? 1 : +(ls('budget:months') || 3), q = '', uncatOnly = false, limit = 300, stale = false;
 
 /* ---------- data ---------- */
 async function load() {
@@ -40,7 +40,7 @@ function side() {
     <div class="side-section"><ul class="tree">
       <li class="${view === 'budget' ? 'on' : ''}" data-act="go" data-v="budget"><span class="grow">Budget</span></li>
       <li class="${view === 'rules' ? 'on' : ''}" data-act="go" data-v="rules"><span class="grow">Payee rules</span><span class="n mute">${S.rules.length}</span></li>
-      ${li('uncat', 'Uncategorised', unc || null)}
+      ${li('uncat', 'Uncategorised', null).replace('</span></li>', `</span><span class="n mute">${unc || ''}</span></li>`)}
     </ul></div>
     <div class="side-section"><h3>Accounts</h3><ul class="tree">
       ${li('all', 'All accounts', sum([...on, ...off]), 'head')}
