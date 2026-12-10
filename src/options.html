@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Callsheet settings</title>
+<link rel="stylesheet" href="lib/ui.css">
+<style>
+  body { display: block; overflow: auto; }
+  main { max-width: 720px; margin: 0 auto; padding: 24px 20px 60px; }
+  h1 { font-size: 20px; font-weight: 600; margin: 0 0 18px; }
+  section { border: 1px solid var(--line); border-radius: 6px; background: var(--raised); margin-bottom: 16px; }
+  section h2 { font-size: 14px; font-weight: 600; margin: 0; padding: 10px 14px; border-bottom: 1px solid var(--line2); }
+  section .body { padding: 12px 14px; display: grid; gap: 10px; }
+  .form > label { text-align: left; }
+  p { margin: 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Callsheet settings</h1>
+  <form data-form="akahu"><section><h2>Bank feed (Akahu)</h2><div class="body">
+    <p class="mute">At my.akahu.nz, go to Developers and create a personal app, connect BNZ, and share your accounts with it. Paste its two tokens here. They're stored in this Thunderbird profile and only sent to api.akahu.io, which is read-only. Callsheet syncs every few hours and when you press Sync bank.</p>
+    <div class="form"><label for="app">App ID token</label><input id="app" type="password" name="akahuApp" placeholder="app_token_…" autocomplete="off">
+    <label for="usr">User access token</label><input id="usr" type="password" name="akahuUser" placeholder="user_token_…" autocomplete="off"></div>
+    <div class="row" style="display:flex;gap:6px"><button class="btn primary" type="submit">Save</button><button class="btn" type="button" data-act="sync">Save and sync now</button><span id="syncNote" class="mute" style="align-self:center"></span></div>
+  </div></section></form>
+  <form data-form="budget"><section><h2>Budget</h2><div class="body">
+    <div class="form"><label for="sm">Budget starts</label><input id="sm" type="month" name="startMonth">
+    <label for="sf">Money at the start (NZD)</label><input id="sf" type="number" step="0.01" name="startFunds"></div>
+    <p class="mute small">Imported from Actual: your budget starts in April 2026 and its starting balance is already in the transactions, so this stays at 0.</p>
+    <div><button class="btn primary" type="submit">Save</button></div>
+  </div></section></form>
+  <section><h2>Backup</h2><div class="body">
+    <p class="mute">Your time, clients, budget and transactions are stored only in this Thunderbird profile. Export a backup now and then, or to move to another computer. Akahu tokens aren't included.</p>
+    <div style="display:flex;gap:6px"><button class="btn" type="button" data-act="export">Export backup…</button><button class="btn" type="button" data-act="pickImport">Restore backup…</button><input type="file" id="importFile" accept=".json,application/json" data-chg="import" hidden></div>
+  </div></section>
+  <section><h2>About</h2><div class="body">
+    <p class="mute" id="importInfo"></p>
+    <p class="mute" id="version"></p>
+  </div></section>
+</main>
+<div class="status" style="position:fixed;left:0;right:0;bottom:0"><span class="spacer" id="statusText"></span></div>
+<dialog id="dlg"></dialog>
+<script src="lib/db.js"></script>
+<script src="lib/ui.js"></script>
+<script src="lib/akahu.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

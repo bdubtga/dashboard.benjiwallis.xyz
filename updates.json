@@ -1,0 +1,18 @@
+{
+  "addons": {
+    "callsheet@benjiwallis.xyz": {
+      "updates": [
+        {
+          "version": "2.0.2",
+          "update_link": "https://raw.githubusercontent.com/bdubtga/callsheet/main/dist/callsheet-2.0.2.xpi",
+          "update_hash": "sha256:9270ae60931d8d99fddc6f35b4909638c1b5ac2b86c5154b4baf4ca4137d9ecb",
+          "applications": {
+            "gecko": {
+              "strict_min_version": "128.0"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

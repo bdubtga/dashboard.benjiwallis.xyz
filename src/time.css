@@ -1,0 +1,62 @@
+/* Time space: calendar modelled on Thunderbird's Day/Week/Month views. */
+:root { --hour: 48px; }
+.mini { user-select: none; }
+.mini .mhead { display: flex; align-items: center; gap: 2px; margin-bottom: 4px; }
+.mini .mhead b { flex: 1; text-align: center; font-weight: 600; }
+.mini table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.mini th { font-weight: normal; color: var(--faint); font-size: 11px; padding: 2px 0; }
+.mini td { text-align: center; padding: 0; height: 24px; font-variant-numeric: tabular-nums; cursor: default; }
+.mini td span { display: inline-grid; place-items: center; width: 24px; height: 22px; border-radius: 3px; }
+.mini td.out span { color: var(--faint); }
+.mini td.wk span { background: var(--accent-soft); }
+.mini td.today span { background: var(--accent); color: #fff; font-weight: 600; }
+.mini td.has span { text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 3px; }
+.mini td:hover span { outline: 1px solid var(--line); }
+
+.clock { display: grid; gap: 6px; }
+.clock select, .clock input, .clock .btn { width: 100%; min-width: 0; }
+.clock .btn { justify-content: center; }
+.clock .el { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 8px; }
+
+/* week/day grid */
+.cal { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100%; min-height: 0; }
+.cal-head { display: grid; grid-template-columns: 56px repeat(var(--days), minmax(0, 1fr)); border-bottom: 1px solid var(--line); background: var(--toolbar); padding-right: var(--sbw, 0px); }
+.cal-head .dh { padding: 5px 8px; border-left: 1px solid var(--line2); min-width: 0; cursor: default; }
+.cal-head .dh b { font-weight: 600; }
+.cal-head .dh .mute { font-size: 12px; }
+.cal-head .dh.today b { color: var(--accent); }
+.cal-head .dh:hover { background: var(--hover); }
+.cal-body { overflow-y: auto; min-height: 0; position: relative; }
+.cal-grid { display: grid; grid-template-columns: 56px repeat(var(--days), minmax(0, 1fr)); position: relative; height: calc(var(--hour) * 24); }
+.hours { position: relative; }
+.hours div { position: absolute; right: 6px; transform: translateY(-50%); font-size: 11px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.col { position: relative; border-left: 1px solid var(--line2);
+  background-image: linear-gradient(to bottom, var(--line2) 1px, transparent 1px), linear-gradient(to bottom, transparent calc(var(--hour) / 2), color-mix(in srgb, var(--line2) 55%, transparent) calc(var(--hour) / 2), transparent calc(var(--hour) / 2 + 1px));
+  background-size: 100% var(--hour); touch-action: none; }
+.col.today { background-color: color-mix(in srgb, var(--accent) 5%, transparent); }
+.col.off { background-color: color-mix(in srgb, var(--fg) 2.5%, transparent); }
+.ev { position: absolute; border-radius: 3px; padding: 2px 5px; overflow: hidden; background: var(--c); color: var(--ink); font-size: 12px; line-height: 1.3; cursor: default; border: 1px solid color-mix(in srgb, var(--c) 70%, #000); box-shadow: 0 0 0 1px var(--bg); }
+.ev b { font-weight: 600; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ev .t { opacity: .9; font-variant-numeric: tabular-nums; }
+.ev .note { opacity: .9; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ev .grip { position: absolute; left: 0; right: 0; height: 6px; cursor: ns-resize; }
+.ev .grip.top { top: 0; } .ev .grip.bot { bottom: 0; }
+.ev.dragging { opacity: .85; z-index: 3; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+.ev.running { background-image: repeating-linear-gradient(45deg, transparent 0 6px, rgba(255,255,255,.12) 6px 12px); }
+.ghost { position: absolute; left: 2px; right: 2px; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 3px; z-index: 2; font-size: 12px; padding: 2px 5px; pointer-events: none; }
+.now { position: absolute; left: 0; right: 0; height: 2px; background: var(--live); z-index: 2; pointer-events: none; }
+.now::before { content: ""; position: absolute; left: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--live); }
+
+/* month grid */
+.month { display: grid; grid-template-rows: auto repeat(var(--weeks), minmax(0, 1fr)); height: 100%; min-height: 0; }
+.month .mh, .month .wr { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.month .mh div { padding: 5px 8px; background: var(--toolbar); border-bottom: 1px solid var(--line); border-left: 1px solid var(--line2); color: var(--mute); }
+.month .cell { border-left: 1px solid var(--line2); border-bottom: 1px solid var(--line2); padding: 3px 5px; overflow: hidden; min-height: 70px; cursor: default; }
+.month .cell:hover { background: var(--hover); }
+.month .cell.out { color: var(--faint); background: color-mix(in srgb, var(--fg) 2%, transparent); }
+.month .cell.today .dn { background: var(--accent); color: #fff; border-radius: 3px; padding: 0 5px; }
+.month .cell .top { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; margin-bottom: 2px; }
+.month .chip { display: flex; gap: 5px; align-items: center; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 1px 4px; border-radius: 3px; background: color-mix(in srgb, var(--c) 22%, transparent); margin-top: 2px; }
+
+.hrs { font-variant-numeric: tabular-nums; }
+.dur { color: var(--mute); }

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budget</title>
+<link rel="stylesheet" href="lib/ui.css">
+<link rel="stylesheet" href="budget.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="side" id="side"></aside>
+  <div class="splitter" title="Drag to resize"></div>
+  <section class="main">
+    <div class="toolbar" id="toolbar"></div>
+    <div class="content" id="view"><p class="pad mute">Loading…</p></div>
+  </section>
+</div>
+<div class="status"><span id="syncText"></span><span class="spacer" id="statusText"></span></div>
+<dialog id="dlg"></dialog>
+<script src="lib/db.js"></script>
+<script src="lib/ui.js"></script>
+<script src="lib/budget.js"></script>
+<script src="lib/akahu.js"></script>
+<script src="budget.js"></script>
+</body>
+</html>
