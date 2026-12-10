@@ -67,7 +67,7 @@ function toolbar() {
       ${acct !== 'uncat' && !catFilter ? `<label class="chk"><input type="checkbox" data-chg="uncatOnly" ${uncatOnly ? 'checked' : ''}> Uncategorised</label>` : ''}
       <button class="btn" type="button" data-act="newTx">${UI.icon.plus} Transaction</button>`;
   } else html = `<span class="title">Payee rules</span><span class="spacer"></span><span class="mute">Choosing a category for a payee in any account adds or updates its rule.</span>`;
-  $('#toolbar').innerHTML = html + `<span class="sep"></span><button class="btn flat icon" type="button" data-act="options" title="Callsheet settings">${UI.icon.gear}</button>`;
+  $('#toolbar').innerHTML = html + `<span class="sep"></span><button class="btn flat icon" type="button" data-act="options" title=" settings">${UI.icon.gear}</button>`;
 }
 
 /* ---------- budget (Actual-style) ---------- */

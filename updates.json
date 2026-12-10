@@ -4,7 +4,7 @@
       "updates": [
         {
           "version": "2.0.2",
-          "update_link": "https://raw.githubusercontent.com/bdubtga/callsheet/main/dist/callsheet-2.0.2.xpi",
+          "update_link": "https://raw.githubusercontent.com/bdubtga/dashboard.benjiwallis.xyz/main/dist/callsheet-2.0.2.xpi",
           "update_hash": "sha256:9270ae60931d8d99fddc6f35b4909638c1b5ac2b86c5154b4baf4ca4137d9ecb",
           "applications": {
             "gecko": {
@@ -14,7 +14,7 @@
         },
         {
           "version": "2.0.3",
-          "update_link": "https://raw.githubusercontent.com/bdubtga/callsheet/main/dist/callsheet-2.0.3.xpi",
+          "update_link": "https://raw.githubusercontent.com/bdubtga/dashboard.benjiwallis.xyz/main/dist/callsheet-2.0.3.xpi",
           "update_hash": "sha256:f63a371db1f40505c1e8b24a7a222f20296fd2def59a2ab7c37cecf2ceeb2f21",
           "applications": {
             "gecko": {
@@ -24,8 +24,8 @@
         },
         {
           "version": "2.1.0",
-          "update_link": "https://raw.githubusercontent.com/bdubtga/callsheet/main/dist/callsheet-2.1.0.xpi",
-          "update_hash": "sha256:7d734fb71b449d774b040a2155d49df05630c9d91607f8d149b69219221d85a2",
+          "update_link": "https://raw.githubusercontent.com/bdubtga/dashboard.benjiwallis.xyz/main/dist/callsheet-2.1.0.xpi",
+          "update_hash": "sha256:c38646382bc99c71ae3aa10bcf0b756bb5691887a1a84df688b58528f97fc5a0",
           "applications": {
             "gecko": {
               "strict_min_version": "128.0"

@@ -100,7 +100,7 @@ function toolbar() {
     ${nav ? `<button class="btn" type="button" data-act="today">Today</button><button class="btn flat icon" type="button" data-act="nav" data-d="-1" aria-label="Previous">${UI.icon.left}</button><button class="btn flat icon" type="button" data-act="nav" data-d="1" aria-label="Next">${UI.icon.right}</button>` : ''}
     <span class="title">${esc(title)}</span><span class="spacer"></span>
     <div class="seg" role="tablist">${[['day', 'Day'], ['week', 'Week'], ['month', 'Month'], ['list', 'Shifts'], ['clients', 'Clients']].map(([v, l]) => `<button type="button" class="${view === v ? 'on' : ''}" data-act="setView" data-v="${v}">${l}</button>`).join('')}</div>
-    <span class="sep"></span><button class="btn flat icon" type="button" data-act="options" title="Callsheet settings">${UI.icon.gear}</button>`;
+    <span class="sep"></span><button class="btn flat icon" type="button" data-act="options" title="Settings">${UI.icon.gear}</button>`;
 }
 
 /* ---------- day / week grid ---------- */
@@ -271,7 +271,7 @@ function listView() {
     </div>
     ${rows.length ? `<table class="list"><thead><tr><th>Client · project</th><th>Note</th><th class="n">Start</th><th class="n">Finish</th><th class="n">Hours</th><th class="n">Value</th><th>Invoiced</th></tr></thead><tbody>
     ${byDay.map(g => `<tr class="grp"><td colspan="4">${fmtDate(parseYmd(g.k), { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</td><td class="n">${hm(sumH(g.list))}</td><td class="n">${sumV(g.list) ? money(sumV(g.list)) : ''}</td><td></td></tr>` +
-      g.list.map(e => `<tr data-act="editShift" data-id="${esc(e.id)}"><td><span class="swatch" style="--c:${esc(colorOf(e))};display:inline-block;margin-right:6px"></span>${esc(labelOf(e))}</td><td>${esc(e.note)}</td><td class="n">${hhmm(e.start)}</td><td class="n">${hhmm(e.end)}</td><td class="n">${hm(hrs(e))}</td><td class="n">${value(e) ? money(value(e)) : ''}</td><td>${!e.billable ? '<span class="faint">Not billable</span>' : e.invoiced ? (e.invoiced === 'imported' ? '<span class="faint">Before Callsheet</span>' : dmy(e.invoiced)) : '<span class="neg">No</span>'}</td></tr>`).join('')).join('')}
+      g.list.map(e => `<tr data-act="editShift" data-id="${esc(e.id)}"><td><span class="swatch" style="--c:${esc(colorOf(e))};display:inline-block;margin-right:6px"></span>${esc(labelOf(e))}</td><td>${esc(e.note)}</td><td class="n">${hhmm(e.start)}</td><td class="n">${hhmm(e.end)}</td><td class="n">${hm(hrs(e))}</td><td class="n">${value(e) ? money(value(e)) : ''}</td><td>${!e.billable ? '<span class="faint">Not billable</span>' : e.invoiced ? (e.invoiced === 'imported' ? '<span class="faint">Imported</span>' : dmy(e.invoiced)) : '<span class="neg">No</span>'}</td></tr>`).join('')).join('')}
     </tbody></table>` : '<p class="pad mute">No shifts in this period.</p>'}`;
 }
 
@@ -293,7 +293,7 @@ function clientsView() {
     ${groups.map(g => `<tr class="grp"><td colspan="6">${g.c ? `<span class="swatch" style="--c:${esc(g.c.color)};display:inline-block;margin-right:6px"></span>${esc(g.c.name)}${g.c.archived ? ' <span class="faint">(archived)</span>' : ''}` : 'No client'}</td>
       <td class="act">${g.c ? `<button class="btn flat" type="button" data-act="editProject" data-client="${esc(g.c.id)}">${UI.icon.plus} Project</button><button class="btn flat" type="button" data-act="editClient" data-id="${esc(g.c.id)}">Edit</button>` : ''}</td></tr>${g.ps.map(prow).join('')}`).join('')}
     </tbody></table>
-    <p class="pad mute small">Shifts imported from Solidtime are marked as invoiced before Callsheet. Value = hours × the project's rate, for billable shifts.</p>`;
+    <p class="pad mute small">Shifts imported from Solidtime are marked as invoiced before this app. Value = hours × the project's rate, for billable shifts.</p>`;
 }
 
 /* ---------- dialogs ---------- */

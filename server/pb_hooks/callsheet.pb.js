@@ -1,5 +1,5 @@
 /// <reference path="../pb_data/types.d.ts" />
-// Callsheet server routes and schedule.
+// Dashboard server routes and schedule.
 
 // Sync button in the web app.
 routerAdd('POST', '/api/callsheet/akahu-sync', (e) => {

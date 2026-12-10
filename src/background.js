@@ -1,6 +1,6 @@
-// Callsheet add-on: adds Time and Budget buttons to Thunderbird's Spaces toolbar. Each opens the
-// Callsheet web app (hosted on your server) in a Thunderbird tab. All data lives on the server.
-const DEFAULT_SERVER = 'https://budget.benjiwallis.xyz';
+// Dashboard add-on: adds Time and Budget buttons to Thunderbird's Spaces toolbar. Each opens the
+// dashboard web app (hosted on your server) in a Thunderbird tab. All data lives on the server.
+const DEFAULT_SERVER = 'https://dashboard.benjiwallis.xyz';
 const serverUrl = async () => ((await browser.storage.local.get('server')).server || DEFAULT_SERVER).replace(/\/+$/, '');
 
 (async () => {

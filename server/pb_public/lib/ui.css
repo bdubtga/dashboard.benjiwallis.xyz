@@ -1,4 +1,4 @@
-/* Callsheet — styled after Thunderbird's own panes (sampled from Thunderbird 162):
+/* Dashboard — styled after Thunderbird's own panes (sampled from Thunderbird 162):
    side pane + toolbar + content + status bar, flat rows, blue selection, small 4px control radius. */
 :root {
   color-scheme: light dark;

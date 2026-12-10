@@ -1,4 +1,4 @@
-// Callsheet — data store backed by the Callsheet server (PocketBase).
+// Dashboard — data store backed by the server (PocketBase).
 // Each store is a PocketBase collection "cs_<store>"; a record holds {key, data} where data is the
 // object the pages use (data.id === key). Record ids are derived from store+key, so writes are upserts.
 const PB = {
@@ -25,7 +25,7 @@ const Login = {
     Login.waiting = { promise, res };
     const box = document.createElement('div');
     box.id = 'login';
-    box.innerHTML = `<form class="login-box"><h1>Callsheet</h1>
+    box.innerHTML = `<form class="login-box"><h1>Dashboard</h1>
       <label>Email<input type="email" name="email" autocomplete="username" required></label>
       <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
       <button class="btn primary" type="submit">Sign in</button><p class="mute small" id="loginNote"></p></form>`;

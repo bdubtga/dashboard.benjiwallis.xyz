@@ -1,14 +1,14 @@
 {
   "manifest_version": 2,
-  "name": "Callsheet",
-  "description": "Time and Budget buttons in Thunderbird's Spaces toolbar that open your Callsheet web app.",
+  "name": "Dashboard",
+  "description": "Time and Budget buttons in Thunderbird's Spaces toolbar that open your dashboard web app.",
   "version": "2.1.0",
   "author": "Benji Wallis",
   "browser_specific_settings": {
     "gecko": {
       "id": "callsheet@benjiwallis.xyz",
       "strict_min_version": "128.0",
-      "update_url": "https://raw.githubusercontent.com/bdubtga/callsheet/main/updates.json"
+      "update_url": "https://raw.githubusercontent.com/bdubtga/dashboard.benjiwallis.xyz/main/updates.json"
     }
   },
   "icons": {

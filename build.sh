@@ -17,7 +17,7 @@ path = 'updates.json'
 d = json.load(open(path)) if os.path.exists(path) else {"addons": {"callsheet@benjiwallis.xyz": {"updates": []}}}
 ups = [u for u in d["addons"]["callsheet@benjiwallis.xyz"]["updates"] if u["version"] != ver]
 ups.append({"version": ver,
-            "update_link": f"https://raw.githubusercontent.com/bdubtga/callsheet/main/dist/callsheet-{ver}.xpi",
+            "update_link": f"https://raw.githubusercontent.com/bdubtga/dashboard.benjiwallis.xyz/main/dist/callsheet-{ver}.xpi",
             "update_hash": f"sha256:{h}",
             "applications": {"gecko": {"strict_min_version": "128.0"}}})
 ups.sort(key=lambda u: [int(x) for x in u["version"].split(".")])

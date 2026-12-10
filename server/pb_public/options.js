@@ -17,7 +17,7 @@ const ACT = {
     const data = { app: 'callsheet', version: 2, exported: new Date().toISOString() };
     for (const s of DB.STORES) data[s] = await DB.all(s);
     const url = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
-    const a = document.createElement('a'); a.href = url; a.download = `callsheet-backup-${ymd(new Date())}.json`;
+    const a = document.createElement('a'); a.href = url; a.download = `dashboard-backup-${ymd(new Date())}.json`;
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 10000);
     UI.status('Backup downloaded');
   },
@@ -27,9 +27,9 @@ const ACT = {
 const CHG = {
   import: el => {
     const f = el.files[0]; if (!f) return;
-    UI.confirm(`Replace all Callsheet data with ${f.name}?`, 'Replace', async () => {
+    UI.confirm(`Replace all data with ${f.name}?`, 'Replace', async () => {
       const data = JSON.parse(await f.text());
-      if (data.app !== 'callsheet' || data.version !== 2) throw new Error('Not a Callsheet 2 backup');
+      if (data.app !== 'callsheet' || data.version !== 2) throw new Error('Not a backup from this app');
       UI.status('Restoring…');
       const keep = await getSettings();
       for (const s of DB.STORES) if (Array.isArray(data[s])) {

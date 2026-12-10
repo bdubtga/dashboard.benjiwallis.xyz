@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Callsheet settings</title>
+<title>Settings</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="lib/ui.css">
 <style>
@@ -20,7 +20,7 @@
 </head>
 <body>
 <main>
-  <h1>Callsheet settings <span class="spacer"></span><a href="time.html">Time</a><a href="budget.html">Budget</a></h1>
+  <h1>Settings <span class="spacer"></span><a href="time.html">Time</a><a href="budget.html">Budget</a></h1>
   <section><h2>Bank feed (Akahu)</h2><div class="body">
     <p class="mute">The server syncs BNZ through Akahu every three hours, even when your Mac is off. The Akahu tokens are set on the server (AKAHU_APP_TOKEN and AKAHU_USER_TOKEN in Coolify), not here.</p>
     <div style="display:flex;gap:6px"><button class="btn" type="button" data-act="sync">Sync now</button><span id="syncNote" class="mute" style="align-self:center"></span></div>
@@ -31,7 +31,7 @@
     <div><button class="btn primary" type="submit">Save</button></div>
   </div></section></form>
   <section><h2>Data</h2><div class="body">
-    <p class="mute">Everything is stored on your Callsheet server, which backs itself up. You can also download a copy, or load a backup (including one exported from the old Thunderbird-only Callsheet).</p>
+    <p class="mute">Everything is stored on your server, which backs itself up. You can also download a copy, or load a backup (including one exported from the old Thunderbird-only version).</p>
     <div style="display:flex;gap:6px"><button class="btn" type="button" data-act="export">Download backup</button><button class="btn" type="button" data-act="pickImport">Restore backup…</button><input type="file" id="importFile" accept=".json,application/json" data-chg="import" hidden></div>
     <p class="mute" id="counts"></p>
   </div></section>
