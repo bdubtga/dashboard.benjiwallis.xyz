@@ -11,6 +11,16 @@
               "strict_min_version": "128.0"
             }
           }
+        },
+        {
+          "version": "2.0.3",
+          "update_link": "https://raw.githubusercontent.com/bdubtga/callsheet/main/dist/callsheet-2.0.3.xpi",
+          "update_hash": "sha256:f63a371db1f40505c1e8b24a7a222f20296fd2def59a2ab7c37cecf2ceeb2f21",
+          "applications": {
+            "gecko": {
+              "strict_min_version": "128.0"
+            }
+          }
         }
       ]
     }

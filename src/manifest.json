@@ -2,7 +2,7 @@
   "manifest_version": 2,
   "name": "Callsheet",
   "description": "Time tracking (shift calendar) and an envelope budget with an Akahu bank feed, as two spaces in Thunderbird.",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "author": "Benji Wallis",
   "browser_specific_settings": {
     "gecko": {
