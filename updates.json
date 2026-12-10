@@ -31,6 +31,16 @@
               "strict_min_version": "128.0"
             }
           }
+        },
+        {
+          "version": "2.1.1",
+          "update_link": "https://raw.githubusercontent.com/bdubtga/dashboard.benjiwallis.xyz/main/dist/callsheet-2.1.1.xpi",
+          "update_hash": "sha256:9b1d50d07e0ab9206d4f8c2b85365f5323fc8a4c3c794798dfadf2d79153b968",
+          "applications": {
+            "gecko": {
+              "strict_min_version": "128.0"
+            }
+          }
         }
       ]
     }
