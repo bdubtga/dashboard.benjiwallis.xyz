@@ -2,7 +2,7 @@
   "manifest_version": 2,
   "name": "Dashboard",
   "description": "Time and Budget buttons in Thunderbird's Spaces toolbar that open your dashboard web app.",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "author": "Benji Wallis",
   "browser_specific_settings": {
     "gecko": {
