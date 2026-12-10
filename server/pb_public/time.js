@@ -396,7 +396,7 @@ const ACT = {
     await DB.del('kv', 'timer'); await refresh();
     UI.status(end - t.start >= MIN ? `Logged ${hm((end - t.start) / 36e5)}` : 'Under a minute, nothing logged');
   },
-  options: () => browser.runtime.openOptionsPage(),
+  options: () => openSettings(),
 };
 const CHG = {
   showClient: el => { if (el.checked) hidden.delete(el.dataset.id); else hidden.add(el.dataset.id); ls('time:hidden', JSON.stringify([...hidden])); render(); },

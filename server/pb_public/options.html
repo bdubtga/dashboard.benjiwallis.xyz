@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Callsheet settings</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="lib/ui.css">
+<style>
+  body { display: block; overflow: auto; }
+  main { max-width: 720px; margin: 0 auto; padding: 24px 20px 60px; }
+  h1 { font-size: 20px; font-weight: 600; margin: 0 0 18px; display: flex; align-items: center; gap: 10px; }
+  h1 a { font-size: 13px; font-weight: 400; }
+  section { border: 1px solid var(--line); border-radius: 6px; background: var(--raised); margin-bottom: 16px; }
+  section h2 { font-size: 14px; font-weight: 600; margin: 0; padding: 10px 14px; border-bottom: 1px solid var(--line2); }
+  section .body { padding: 12px 14px; display: grid; gap: 10px; }
+  .form > label { text-align: left; }
+  p { margin: 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Callsheet settings <span class="spacer"></span><a href="time.html">Time</a><a href="budget.html">Budget</a></h1>
+  <section><h2>Bank feed (Akahu)</h2><div class="body">
+    <p class="mute">The server syncs BNZ through Akahu every three hours, even when your Mac is off. The Akahu tokens are set on the server (AKAHU_APP_TOKEN and AKAHU_USER_TOKEN in Coolify), not here.</p>
+    <div style="display:flex;gap:6px"><button class="btn" type="button" data-act="sync">Sync now</button><span id="syncNote" class="mute" style="align-self:center"></span></div>
+  </div></section>
+  <form data-form="budget"><section><h2>Budget</h2><div class="body">
+    <div class="form"><label for="sm">Budget starts</label><input id="sm" type="month" name="startMonth">
+    <label for="sf">Money at the start (NZD)</label><input id="sf" type="number" step="0.01" name="startFunds"></div>
+    <div><button class="btn primary" type="submit">Save</button></div>
+  </div></section></form>
+  <section><h2>Data</h2><div class="body">
+    <p class="mute">Everything is stored on your Callsheet server, which backs itself up. You can also download a copy, or load a backup (including one exported from the old Thunderbird-only Callsheet).</p>
+    <div style="display:flex;gap:6px"><button class="btn" type="button" data-act="export">Download backup</button><button class="btn" type="button" data-act="pickImport">Restore backup…</button><input type="file" id="importFile" accept=".json,application/json" data-chg="import" hidden></div>
+    <p class="mute" id="counts"></p>
+  </div></section>
+  <section><h2>Account</h2><div class="body">
+    <div><button class="btn" type="button" data-act="signOut">Sign out</button></div>
+  </div></section>
+</main>
+<div class="status" style="position:fixed;left:0;right:0;bottom:0"><span class="spacer" id="statusText"></span></div>
+<dialog id="dlg"></dialog>
+<script src="lib/db.js"></script>
+<script src="lib/ui.js"></script>
+<script src="lib/akahu.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

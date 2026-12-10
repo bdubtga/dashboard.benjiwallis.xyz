@@ -36,7 +36,7 @@ function side() {
   const unc = S.txns.filter(isUncat).length, s = S.settings;
   $('#side').innerHTML = `
     <div class="side-section"><button class="btn" type="button" data-act="sync" style="width:100%;justify-content:center">${UI.icon.sync} Sync bank</button>
-      <div class="small mute" style="margin-top:6px">${!s.akahuUser ? 'Akahu not connected. <a href="#" data-act="options">Settings</a>' : s.lastSync ? 'Last synced ' + new Date(s.lastSync).toLocaleString('en-NZ', { weekday: 'short', hour: 'numeric', minute: '2-digit' }) : 'Not synced yet'}</div></div>
+      <div class="small mute" style="margin-top:6px">${s.syncNote && /fail|not set/i.test(s.syncNote) ? esc(s.syncNote) + ' <a href="#" data-act="options">Settings</a>' : s.lastSync ? 'Last synced ' + new Date(s.lastSync).toLocaleString('en-NZ', { weekday: 'short', hour: 'numeric', minute: '2-digit' }) : 'Not synced yet'}</div></div>
     <div class="side-section"><ul class="tree">
       <li class="${view === 'budget' ? 'on' : ''}" data-act="go" data-v="budget"><span class="grow">Budget</span></li>
       <li class="${view === 'rules' ? 'on' : ''}" data-act="go" data-v="rules"><span class="grow">Payee rules</span><span class="n mute">${S.rules.length}</span></li>
@@ -139,7 +139,7 @@ function registerView() {
     <td class="n">${t.amount < 0 ? num(-t.amount) : ''}</td><td class="n pos">${t.amount > 0 ? num(t.amount) : ''}</td>${showRun ? `<td class="n ${cls(run[t.id])}">${num(run[t.id])}</td>` : ''}</tr>`).join('');
   return list.length ? `<table class="list"><thead><tr><th>Date</th>${single ? '' : '<th>Account</th>'}<th>Payee</th><th>Notes</th><th>Category</th><th class="n">Payment</th><th class="n">Deposit</th>${showRun ? '<th class="n">Balance</th>' : ''}</tr></thead><tbody>${rows}</tbody></table>
     ${list.length > limit ? `<p class="pad"><button class="btn" type="button" data-act="more">Show all ${list.length}</button></p>` : ''}`
-    : `<p class="pad mute">${S.txns.length ? 'No transactions here.' : 'No transactions yet. Connect Akahu in settings and sync.'}</p>`;
+    : `<p class="pad mute">${S.txns.length ? 'No transactions here.' : 'No transactions yet. Press Sync bank to pull them from Akahu.'}</p>`;
 }
 
 /* ---------- rules ---------- */
@@ -222,7 +222,7 @@ const ACT = {
     catch (e) { UI.status('Sync failed: ' + e.message); }
     finally { el.disabled = false; }
   },
-  options: (id, el, ev) => { if (ev) ev.preventDefault(); browser.runtime.openOptionsPage(); },
+  options: (id, el, ev) => { if (ev) ev.preventDefault(); openSettings(); },
 };
 const CHG = {
   assign: async el => {

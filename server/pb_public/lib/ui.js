@@ -33,6 +33,7 @@ const UI = {
     ACT.confirmYes = async () => { const fn = UI._confirm; UI._confirm = null; UI.close(); if (fn) await fn(); };
     document.addEventListener('click', async ev => {
       const el = ev.target.closest('[data-act]'); if (!el || !ACT[el.dataset.act]) return;
+      if (el.closest('.side')) document.body.classList.remove('showside');
       try { await ACT[el.dataset.act](el.dataset.id, el, ev); } catch (e) { fail(e); }
     });
     document.addEventListener('change', async ev => {

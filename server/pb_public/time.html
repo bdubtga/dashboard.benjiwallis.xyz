@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b63d6">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>if (/[?&]tb=1/.test(location.search) || sessionStorage.getItem('tb')) { sessionStorage.setItem('tb', 1); document.documentElement.classList.add('in-tb'); }</script>
+<link rel="stylesheet" href="lib/ui.css">
+<link rel="stylesheet" href="time.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="side" id="side"></aside>
+  <div class="splitter" title="Drag to resize"></div>
+  <section class="main">
+    <div class="toolbar" id="toolbar"></div>
+    <div class="content" id="view"><p class="pad mute">Loading…</p></div>
+  </section>
+</div>
+<div class="status"><nav class="appnav"><button class="btn flat sidetoggle" type="button" onclick="document.body.classList.toggle('showside')">Menu</button><a href="time.html" class="on">Time</a><a href="budget.html" class="">Budget</a><a href="options.html" class="">Settings</a></nav><span id="clockDot" class="dot"></span><span id="clockText"></span><span class="spacer" id="statusText"></span><span id="statusRight"></span></div>
+<dialog id="dlg"></dialog>
+<script src="lib/db.js"></script>
+<script src="lib/ui.js"></script>
+<script src="time.js"></script>
+</body>
+</html>
